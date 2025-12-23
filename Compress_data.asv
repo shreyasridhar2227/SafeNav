@@ -1,0 +1,27 @@
+global img_spiht;
+infilename = 'lena512.bmp';
+outfilename = 'lena512_reconstruct.bmp';
+figure,subplot(121);imshow(infilename);title('Original Image');
+Orig_I = double(imread(infilename));
+rate = 1;
+OrigSize = size(Orig_I, 1);
+max_bits = floor(rate * OrigSize^2);
+OutSize = OrigSize;
+image_spiht = zeros(size(Orig_I));
+[nRow, nColumn] = size(Orig_I);
+n = size(Orig_I,1);
+n_log = log2(n); 
+level = n_log;
+type = 'bior4.4';
+[Lo_D,Hi_D,Lo_R,Hi_R] = wfilters(type);
+[I_W, S] = func_ML(Orig_I, level, Lo_D, Hi_D);
+
+img_enc = func_ML_Enc(I_W, max_bits, nRow*nColumn, level);  
+img_dec = func_ML_Dec(img_enc);
+img_spiht = func_InvML(img_dec, S, Lo_R, Hi_R, level);
+subplot(122);imshow(img_spiht);title('Compressed Image');
+run(con;
+
+
+
+
